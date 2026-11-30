@@ -1,5 +1,5 @@
 // GENERATED CODE — DO NOT EDIT BY HAND.
-// Source: nearcore OpenAPI 1.3.41
+// Source: nearcore OpenAPI 1.3.42
 // Regenerate: dart run tool/generate.dart
 //
 // ignore_for_file: non_constant_identifier_names, constant_identifier_names, prefer_const_constructors
@@ -1379,6 +1379,7 @@ class CongestionControlConfigView {
     this.max_outgoing_gas,
     this.max_tx_gas,
     this.min_outgoing_gas,
+    this.min_receipt_congestion_size,
     this.min_tx_gas,
     this.reject_tx_congestion_threshold,
   });
@@ -1411,6 +1412,9 @@ class CongestionControlConfigView {
     min_outgoing_gas: json[r'min_outgoing_gas'] == null
         ? null
         : json[r'min_outgoing_gas'] as NearGas,
+    min_receipt_congestion_size: json[r'min_receipt_congestion_size'] == null
+        ? null
+        : (json[r'min_receipt_congestion_size'] as num).toInt(),
     min_tx_gas: json[r'min_tx_gas'] == null
         ? null
         : json[r'min_tx_gas'] as NearGas,
@@ -1428,6 +1432,7 @@ class CongestionControlConfigView {
   final NearGas? max_outgoing_gas;
   final NearGas? max_tx_gas;
   final NearGas? min_outgoing_gas;
+  final int? min_receipt_congestion_size;
   final NearGas? min_tx_gas;
   final double? reject_tx_congestion_threshold;
 
@@ -1445,6 +1450,8 @@ class CongestionControlConfigView {
     if (max_outgoing_gas != null) r'max_outgoing_gas': max_outgoing_gas,
     if (max_tx_gas != null) r'max_tx_gas': max_tx_gas,
     if (min_outgoing_gas != null) r'min_outgoing_gas': min_outgoing_gas,
+    if (min_receipt_congestion_size != null)
+      r'min_receipt_congestion_size': min_receipt_congestion_size,
     if (min_tx_gas != null) r'min_tx_gas': min_tx_gas,
     if (reject_tx_congestion_threshold != null)
       r'reject_tx_congestion_threshold': reject_tx_congestion_threshold,
@@ -9419,6 +9426,7 @@ class RuntimeConfigView {
     this.account_creation_config,
     this.congestion_control_config,
     this.external_calls_config,
+    this.max_cold_contract_bytes_per_chunk,
     this.min_gas_purchase_price,
     this.storage_amount_per_byte,
     this.transaction_costs,
@@ -9444,6 +9452,10 @@ class RuntimeConfigView {
         external_calls_config: json[r'external_calls_config'] == null
             ? null
             : ExternalCallsConfigView.fromJson(json[r'external_calls_config']),
+        max_cold_contract_bytes_per_chunk:
+            json[r'max_cold_contract_bytes_per_chunk'] == null
+            ? null
+            : (json[r'max_cold_contract_bytes_per_chunk'] as num).toInt(),
         min_gas_purchase_price: json[r'min_gas_purchase_price'] == null
             ? null
             : json[r'min_gas_purchase_price'] as NearToken,
@@ -9465,6 +9477,7 @@ class RuntimeConfigView {
   final AccountCreationConfigView? account_creation_config;
   final CongestionControlConfigView? congestion_control_config;
   final ExternalCallsConfigView? external_calls_config;
+  final int? max_cold_contract_bytes_per_chunk;
   final NearToken? min_gas_purchase_price;
   final NearToken? storage_amount_per_byte;
   final RuntimeFeesConfigView? transaction_costs;
@@ -9480,6 +9493,8 @@ class RuntimeConfigView {
       r'congestion_control_config': congestion_control_config?.toJson(),
     if (external_calls_config != null)
       r'external_calls_config': external_calls_config?.toJson(),
+    if (max_cold_contract_bytes_per_chunk != null)
+      r'max_cold_contract_bytes_per_chunk': max_cold_contract_bytes_per_chunk,
     if (min_gas_purchase_price != null)
       r'min_gas_purchase_price': min_gas_purchase_price,
     if (storage_amount_per_byte != null)
