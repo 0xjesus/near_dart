@@ -1,5 +1,5 @@
 // GENERATED CODE — DO NOT EDIT BY HAND.
-// Source: nearcore OpenAPI 1.3.42
+// Source: nearcore OpenAPI 1.3.43
 // Regenerate: dart run tool/generate.dart
 //
 // ignore_for_file: non_constant_identifier_names, constant_identifier_names, prefer_const_constructors
@@ -1564,15 +1564,12 @@ class CurrentEpochValidatorInfo {
     this.num_expected_chunks,
     this.num_expected_chunks_per_shard,
     this.num_expected_endorsements,
-    this.num_expected_endorsements_per_shard,
     this.num_produced_blocks,
     this.num_produced_chunks,
     this.num_produced_chunks_per_shard,
     this.num_produced_endorsements,
-    this.num_produced_endorsements_per_shard,
     this.public_key,
     this.shards,
-    this.shards_endorsed,
     this.stake,
   });
 
@@ -1599,12 +1596,6 @@ class CurrentEpochValidatorInfo {
         num_expected_endorsements: json[r'num_expected_endorsements'] == null
             ? null
             : (json[r'num_expected_endorsements'] as num).toInt(),
-        num_expected_endorsements_per_shard:
-            json[r'num_expected_endorsements_per_shard'] == null
-            ? null
-            : (json[r'num_expected_endorsements_per_shard'] as List)
-                  .map<int>((e) => (e as num).toInt())
-                  .toList(),
         num_produced_blocks: json[r'num_produced_blocks'] == null
             ? null
             : (json[r'num_produced_blocks'] as num).toInt(),
@@ -1620,23 +1611,12 @@ class CurrentEpochValidatorInfo {
         num_produced_endorsements: json[r'num_produced_endorsements'] == null
             ? null
             : (json[r'num_produced_endorsements'] as num).toInt(),
-        num_produced_endorsements_per_shard:
-            json[r'num_produced_endorsements_per_shard'] == null
-            ? null
-            : (json[r'num_produced_endorsements_per_shard'] as List)
-                  .map<int>((e) => (e as num).toInt())
-                  .toList(),
         public_key: json[r'public_key'] == null
             ? null
             : json[r'public_key'] as PublicKey,
         shards: json[r'shards'] == null
             ? null
             : (json[r'shards'] as List)
-                  .map<ShardId>((e) => e as ShardId)
-                  .toList(),
-        shards_endorsed: json[r'shards_endorsed'] == null
-            ? null
-            : (json[r'shards_endorsed'] as List)
                   .map<ShardId>((e) => e as ShardId)
                   .toList(),
         stake: json[r'stake'] == null ? null : json[r'stake'] as NearToken,
@@ -1648,15 +1628,12 @@ class CurrentEpochValidatorInfo {
   final int? num_expected_chunks;
   final List<int>? num_expected_chunks_per_shard;
   final int? num_expected_endorsements;
-  final List<int>? num_expected_endorsements_per_shard;
   final int? num_produced_blocks;
   final int? num_produced_chunks;
   final List<int>? num_produced_chunks_per_shard;
   final int? num_produced_endorsements;
-  final List<int>? num_produced_endorsements_per_shard;
   final PublicKey? public_key;
   final List<ShardId>? shards;
-  final List<ShardId>? shards_endorsed;
   final NearToken? stake;
 
   Map<String, dynamic> toJson() => {
@@ -1670,9 +1647,6 @@ class CurrentEpochValidatorInfo {
       r'num_expected_chunks_per_shard': num_expected_chunks_per_shard,
     if (num_expected_endorsements != null)
       r'num_expected_endorsements': num_expected_endorsements,
-    if (num_expected_endorsements_per_shard != null)
-      r'num_expected_endorsements_per_shard':
-          num_expected_endorsements_per_shard,
     if (num_produced_blocks != null)
       r'num_produced_blocks': num_produced_blocks,
     if (num_produced_chunks != null)
@@ -1681,12 +1655,8 @@ class CurrentEpochValidatorInfo {
       r'num_produced_chunks_per_shard': num_produced_chunks_per_shard,
     if (num_produced_endorsements != null)
       r'num_produced_endorsements': num_produced_endorsements,
-    if (num_produced_endorsements_per_shard != null)
-      r'num_produced_endorsements_per_shard':
-          num_produced_endorsements_per_shard,
     if (public_key != null) r'public_key': public_key,
     if (shards != null) r'shards': shards,
-    if (shards_endorsed != null) r'shards_endorsed': shards_endorsed,
     if (stake != null) r'stake': stake,
   };
 }
@@ -8955,6 +8925,7 @@ class RpcValidatorRequest {
 /// Generated from `RpcValidatorResponse`.
 class RpcValidatorResponse {
   const RpcValidatorResponse({
+    this.chunk_endorsements_per_shard,
     this.current_fishermen,
     this.current_proposals,
     this.current_validators,
@@ -8969,6 +8940,13 @@ class RpcValidatorResponse {
   factory RpcValidatorResponse.fromJson(
     Map<String, dynamic> json,
   ) => RpcValidatorResponse(
+    chunk_endorsements_per_shard: json[r'chunk_endorsements_per_shard'] == null
+        ? null
+        : (json[r'chunk_endorsements_per_shard'] as List)
+              .map<ShardChunkEndorsementsView>(
+                (e) => ShardChunkEndorsementsView.fromJson(e),
+              )
+              .toList(),
     current_fishermen: json[r'current_fishermen'] == null
         ? null
         : (json[r'current_fishermen'] as List)
@@ -9019,6 +8997,7 @@ class RpcValidatorResponse {
           ),
   );
 
+  final List<ShardChunkEndorsementsView>? chunk_endorsements_per_shard;
   final List<ValidatorStakeView>? current_fishermen;
   final List<ValidatorStakeView>? current_proposals;
   final List<CurrentEpochValidatorInfo>? current_validators;
@@ -9030,6 +9009,10 @@ class RpcValidatorResponse {
   final Map<String, NearToken>? validator_reward_paid_prev_epoch;
 
   Map<String, dynamic> toJson() => {
+    if (chunk_endorsements_per_shard != null)
+      r'chunk_endorsements_per_shard': chunk_endorsements_per_shard
+          ?.map((e) => e.toJson())
+          .toList(),
     if (current_fishermen != null)
       r'current_fishermen': current_fishermen?.map((e) => e.toJson()).toList(),
     if (current_proposals != null)
@@ -9576,6 +9559,40 @@ class RuntimeFeesConfigView {
           pessimistic_gas_price_inflation_ratio,
     if (storage_usage_config != null)
       r'storage_usage_config': storage_usage_config?.toJson(),
+  };
+}
+
+/// Generated from `ShardChunkEndorsementsView`.
+class ShardChunkEndorsementsView {
+  const ShardChunkEndorsementsView({
+    this.num_expected_endorsements,
+    this.num_produced_endorsements,
+    this.shard_id,
+  });
+
+  factory ShardChunkEndorsementsView.fromJson(Map<String, dynamic> json) =>
+      ShardChunkEndorsementsView(
+        num_expected_endorsements: json[r'num_expected_endorsements'] == null
+            ? null
+            : (json[r'num_expected_endorsements'] as num).toInt(),
+        num_produced_endorsements: json[r'num_produced_endorsements'] == null
+            ? null
+            : (json[r'num_produced_endorsements'] as num).toInt(),
+        shard_id: json[r'shard_id'] == null
+            ? null
+            : json[r'shard_id'] as ShardId,
+      );
+
+  final int? num_expected_endorsements;
+  final int? num_produced_endorsements;
+  final ShardId? shard_id;
+
+  Map<String, dynamic> toJson() => {
+    if (num_expected_endorsements != null)
+      r'num_expected_endorsements': num_expected_endorsements,
+    if (num_produced_endorsements != null)
+      r'num_produced_endorsements': num_produced_endorsements,
+    if (shard_id != null) r'shard_id': shard_id,
   };
 }
 
