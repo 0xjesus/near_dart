@@ -1,5 +1,5 @@
 // GENERATED CODE — DO NOT EDIT BY HAND.
-// Source: nearcore OpenAPI 1.3.43
+// Source: nearcore OpenAPI 1.3.44
 // Regenerate: dart run tool/generate.dart
 //
 // ignore_for_file: non_constant_identifier_names, constant_identifier_names, prefer_const_constructors
@@ -10082,6 +10082,7 @@ class StateSyncConfig {
     this.concurrency,
     this.dump,
     this.parts_compression_lvl,
+    this.stale_sync_hash_threshold,
     this.sync,
   });
 
@@ -10094,12 +10095,16 @@ class StateSyncConfig {
         parts_compression_lvl: json[r'parts_compression_lvl'] == null
             ? null
             : (json[r'parts_compression_lvl'] as num).toInt(),
+        stale_sync_hash_threshold: json[r'stale_sync_hash_threshold'] == null
+            ? null
+            : (json[r'stale_sync_hash_threshold'] as num).toInt(),
         sync: json[r'sync'] == null ? null : SyncConfig.fromJson(json[r'sync']),
       );
 
   final SyncConcurrency? concurrency;
   final dynamic? dump;
   final int? parts_compression_lvl;
+  final int? stale_sync_hash_threshold;
   final SyncConfig? sync;
 
   Map<String, dynamic> toJson() => {
@@ -10107,6 +10112,8 @@ class StateSyncConfig {
     if (dump != null) r'dump': dump,
     if (parts_compression_lvl != null)
       r'parts_compression_lvl': parts_compression_lvl,
+    if (stale_sync_hash_threshold != null)
+      r'stale_sync_hash_threshold': stale_sync_hash_threshold,
     if (sync != null) r'sync': sync?.toJson(),
   };
 }
